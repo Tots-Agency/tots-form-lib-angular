@@ -1,13 +1,13 @@
 {
   "name": "@tots/quill-mention-field-form",
-  "version": "20.0.0",
+  "version": "21.0.0",
   "peerDependencies": {
-    "@angular/common": "^20.3.0",
-    "@angular/core": "^20.3.0",
-    "ngx-quill": "^28.0.1",
-    "quill": "^20.0.3",
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "ngx-quill": "^29.2.0",
+    "quill": "^2.0.3",
     "quill-mention": "^6.1.1",
-    "@tots/form": "^20.0.0"
+    "@tots/form": "^21.0.0"
   },
   "dependencies": {
     "tslib": "^2.8.0"
