@@ -1,10 +1,10 @@
+import { StepperOrientation } from "@angular/cdk/stepper";
 import { TotsFieldForm } from "@tots/form";
-import { Observable } from "rxjs";
 
 export class TotsStepWizard {
     key?: string;
     title: string = '';
-    fields?: Array<TotsFieldForm> = [];
+    fields: Array<TotsFieldForm> = [];
     isSelected?: boolean = false;
     isLoading?: boolean = false;
     hasSkip?: boolean = false;
@@ -12,11 +12,18 @@ export class TotsStepWizard {
 
 export class TotsConfigWizardForm {
     title: string = '';
+    stepperPosition: "top"|"side" = "top";
     item: any;
     steps: Array<TotsStepWizard> = [];
-}
 
-export class TotsConfigDynamicWizardForm extends TotsConfigWizardForm {
-  // OnChange function to receive a observable
-  onChange?: (stepIndex: number) => Observable<Array<TotsFieldForm>>;
+    backButtonCaption! : string;
+    skipButtonCaption! : string;
+    /**
+     * The caption that will be displayed in every button that proceeds to the next step
+     */
+    nextStepButtonCaption! : string;
+    /**
+     * The caption that will be displayed in the last step.
+     */
+    submitButtonCaption! : string;
 }

@@ -1,18 +1,32 @@
-<mat-form-field *ngIf="input" [appearance]="getAppearance()" class="{{getClases()}}">
-  <mat-label *ngIf="field.label"> {{ field.label }} </mat-label>
+@if (field.label && totsFormDefaultConfig.labelPosition==eTotsFormLabelPosition.ABOVE) {
+	<tots-outer-label
+		[label]="field.label"
+		[isRequired]="isRequired()"
+	></tots-outer-label>
+}
 
-  <input matInput type="text" [formControl]="inputQuery" [matAutocomplete]="autoInput" [placeholder]="getPlaceholder()" [errorStateMatcher]="autocompleteErrorStateMatcher">
+@if (input) {
+	<mat-form-field [appearance]="getAppearance()" class="{{getClases()}}">
+		@if (field.label && totsFormDefaultConfig.labelPosition==eTotsFormLabelPosition.INSIDE) {
+			<mat-label>
+				{{ field.label }}
+			</mat-label>
+		}
 
-  <mat-autocomplete #autoInput="matAutocomplete" [displayWith]="displayOption.bind(this)" (optionSelected)="selectedOption($event)">
-    <mat-option *ngFor="let item of filteredOptions" [value]="item">
-      {{ displayOption(item) }}
-    </mat-option>
-  </mat-autocomplete>
+		<input matInput type="text" [formControl]="inputQuery" [matAutocomplete]="autoInput" [placeholder]="getPlaceholder()">
 
-  <button *ngIf="input.value && (!isLoading || !isWithLoader)" matSuffix mat-icon-button aria-label="Clear" (click)="inputQuery.setValue('');input.setValue(null)">
-    <mat-icon>close</mat-icon>
-  </button>
-  <mat-spinner style="padding-right: 16px;" matSuffix *ngIf="isLoading && isWithLoader" diameter="24"></mat-spinner>
-  <mat-hint *ngIf="getCaption() != ''" [align]="'end'"> {{getCaption()}} </mat-hint>
-  <mat-error *ngIf="customHasError()">{{getMessageError()}}</mat-error>
-</mat-form-field>
+		<mat-autocomplete #autoInput="matAutocomplete" [displayWith]="displayOption.bind(this)" (optionSelected)="selectedOption($event)">
+			@for (item of filteredOptions|async; track $index) {
+				<mat-option [value]="item">
+					{{ displayOption(item) }}
+				</mat-option>
+			}
+		</mat-autocomplete>
+
+		@if (getCaption()) {
+			<mat-hint [align]="'end'">
+				{{ getCaption() }}
+			</mat-hint>
+		}
+	</mat-form-field>
+}

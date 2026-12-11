@@ -1,1 +1,8 @@
-<mat-slide-toggle [color]="matColor" [formControl]="input">{{ field.label }}</mat-slide-toggle>
+<mat-slide-toggle [class]="matColor" [formControl]="input">
+	@if (field.label) {
+		<tots-outer-label
+			[label]="field.label"
+			[isRequired]="isRequired()"
+		></tots-outer-label>
+	}
+</mat-slide-toggle>

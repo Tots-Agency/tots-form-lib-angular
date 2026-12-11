@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { TotsQuery } from '@tots/core';
@@ -8,13 +8,15 @@ import { TotsUsersSelectorMenuConfig } from '../../entities/tots-users-selector-
 @Component({
   selector: 'tots-users-selector-menu',
   templateUrl: './users-selector-menu.component.html',
-  styleUrls: ['./users-selector-menu.component.scss']
+  styleUrls: ['./users-selector-menu.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class TotsUsersSelectorMenuComponent implements OnInit {
 
   @ViewChild('selectorButton') selectorButton!: MatMenuTrigger;
 
-  @Input() config! : TotsUsersSelectorMenuConfig;
+  @Input() config!: TotsUsersSelectorMenuConfig;
   @Output() selected = new EventEmitter<any[]>();
 
   inputQuery = new UntypedFormControl('');

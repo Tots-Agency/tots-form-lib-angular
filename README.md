@@ -1,58 +1,129 @@
-# TotsFormLibAngular
+<div align="center">
+  <img src="https://avatars.githubusercontent.com/u/117909365" alt="Tots Logo" width="150">
+  
+  <h1>
+    @tots/form
+  </h1>
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.10.
+</div>
 
-## Development server
+<br><br>
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 20.0.0.
 
-## Code scaffolding
+`@tots/form` is a library for creating forms through field definitions with a predefined logic and look. It includes
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- A main form component
+- A set of interchangeable field from basic to moderate complexity
+- Configuration through dependency injection
+- The posibility of creating custom fields
+- A validation system
 
-## Build
+<br>
+<hr>
+<br>
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Installation
 
-## Running unit tests
+```bash
+npm install @tots/form
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Ensure your project uses Angular 20+ and compatible versions of TypeScript, zone.js, and rxjs.
 
-## Running end-to-end tests
+<br>
+<hr>
+<br>
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Importing the module
 
-## Further help
+```typescript
+import { NgModule } from '@angular/core';
+import { TotsFormModule } from '@tots/form';
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+@NgModule({
+	imports: [TotsFormModule]
+})
+export class AppModule { }
+```
 
-# MIA Form Angular
+<br>
 
-# GitHub Action Deploy
+## Configuration through providers
 
-This project provides a GitHub Action that automatically deploys a package to npm whenever a new tag is created in the repository. The action updates the version in `package.json` to match the tag version before publishing.
+```typescript
+import { NgModule } from '@angular/core';
+import { TotsFormModule, TOTS_FORM_DEFAULT_CONFIG } from '@tots/form';
 
-## Prerequisites
-- An npm account and an access token with publish permissions.
-- The npm token should be stored as a secret in your GitHub repository settings (e.g., `NPM_TOKEN`).
+const formDefaultConfig : TotsFormDefaultConfig = {
+	labelPosition: eTotsFormLabelPosition.INSIDE
+}
 
-## Usage
+@NgModule({
+	imports: [TotsFormModule],
+	providers: [
+		{
+			provide: TOTS_FORM_DEFAULT_CONFIG,
+			useValue: formDefaultConfig
+		}
+	]
+})
+```
 
-1. **Create a Tag**: To trigger the deployment, create a new tag in your repository starting with the v letter. You can do this using the following command:
+Other providers tokens:
 
-   ```bash
-   git tag v18.0.0
-   git push origin v18.0.0
-   ```
+- TOTS_STRING_ARRAY_CONFIG
+- TOTS_FORM_BUTTONS_CONFIG
 
-   Get list of tags
+<br>
 
-   ```bash
-   git tag --sort=v:refname
-   ```
+## Usage of Tots Form
 
-2. **Workflow Configuration**: The action is configured in the `.github/workflows/deploy.yml` file. This file defines the workflow that runs on tag creation.
+```html
+<tots-form
+	[fields]="fields"
+	[item]="item"
+	(onAction)="onActionForm($event)"
+	[loading]="loading"
+></tots-form>
+```
 
-3. **Version Replacement**: The action will automatically replace the version in `package.json` with the tag version.
+```typescript
+import { Component, OnInit } from '@angular/core';
+import { Validators } from "@angular/forms";
+import { TotsValidator, TotsFieldForm } from '@tots/form';
 
-4. **Publishing**: After updating the version, the action will publish the package to npm using the `JS-DevTools/npm-publish` action.
+@Component({
+	//...
+})
+export class AppComponent implements OnInit {
+	
+	protected fields! : TotsFieldForm[];
+	private validatorRequired = new TotsValidator(Validators.required, "required", "This field is required");
+	// Can contain data for starting values or be empty
+	protected item = {
+		name: "Name",
+    		type: 2
+	};
+
+	ngOnInit() {
+		this.fields = [
+			new TotsStringField("name", "Name", [ValidatorRequired]),
+			new TotsSelectField("type", [
+				{ id: 1, type_name: 'Type 1'},
+				{ id: 2, type_name: 'Type 2'},
+				{ id: 3, type_name: 'Type 3'},
+			], "id", "name", "Tipo"),
+			new TotsSubmitButton("submit", "Enviar")
+		];
+	}
+
+	onActionForm(action:TotsActionForm) {
+		switch (action.key) {
+			case "submit" : {
+				// do something
+			}
+		}
+	}
+}
+```

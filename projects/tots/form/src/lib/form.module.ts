@@ -21,9 +21,12 @@ import { TotsLoadingModule } from '@tots/loading';
 
 /** Entities */
 import { TOTS_FORM_BUTTONS_CONFIG, TotsFormButtonsConfig } from './entities/tots-buttons-config';
+import { TOTS_FORM_DEFAULT_CONFIG, TotsFormDefaultConfig } from './entities/tots-form-default-config';
+import { TOTS_STRING_ARRAY_CONFIG, TotsStringArrayConfig } from './entities/tots-string-array-config';
 
 /** Components */
 import { TotsFormComponent } from './components/tots-form/tots-form.component';
+import { TotsOuterLabelComponent } from './components/outer-label/outer-label.component';
 
 /** Fields */
 import { BasePrintFieldComponent } from './fields/base-print-field/base-print-field.component';
@@ -47,15 +50,18 @@ import { SubmitAndCancelButtonsFieldComponent } from './fields/submit-and-cancel
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SelectObsFieldComponent } from './fields/select-obs-field/select-obs-field.component';
 import { ToggleFieldComponent } from './fields/toggle-field/toggle-field.component';
+import { StringArrayFieldComponent } from './fields/string-array-field/string-array-field.component';
 import { RadioGroupFieldComponent } from './fields/radio-group-field/radio-group-field.component';
+import { DoubleStringArrayFieldComponent } from './fields/double-string-array-field/double-string-array-field.component';
 import { PasswordFieldComponent } from './fields/password-field/password-field.component';
-import { CheckboxFieldComponent } from './fields/checkbox-field/checkbox-field.component';
-import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatCheckboxModule } from '@angular/material/checkbox'; 
+import { CheckboxFieldComponent } from '../public-api';
 
 @NgModule({
   declarations: [
     // Components
     TotsFormComponent,
+    TotsOuterLabelComponent,
 
     // Fields
     BasePrintFieldComponent,
@@ -78,7 +84,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     SubmitAndCancelButtonsFieldComponent,
     SelectObsFieldComponent,
     ToggleFieldComponent,
+    StringArrayFieldComponent,
     RadioGroupFieldComponent,
+    DoubleStringArrayFieldComponent,
     PasswordFieldComponent,
     CheckboxFieldComponent
   ],
@@ -101,12 +109,13 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatSlideToggleModule,
     MatRadioModule,
     MatCheckboxModule,
-
+    
     /** Tots Libraries */
     TotsLoadingModule
   ],
   exports: [
     TotsFormComponent,
+    TotsOuterLabelComponent,
 
     /** Fields */
     BasePrintFieldComponent,
@@ -120,7 +129,15 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     {
       provide: TOTS_FORM_BUTTONS_CONFIG,
       useClass: TotsFormButtonsConfig
-    }
+    },
+    {
+      provide: TOTS_FORM_DEFAULT_CONFIG,
+      useClass: TotsFormDefaultConfig
+    },
+    {
+      provide: TOTS_STRING_ARRAY_CONFIG,
+      useClass: TotsStringArrayConfig
+    },
   ]
 })
 export class TotsFormModule { }

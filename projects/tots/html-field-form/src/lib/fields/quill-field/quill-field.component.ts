@@ -1,17 +1,28 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '@tots/form';
+import Quill from 'quill';
+import QuillResizeImage from 'quill-resize-image';
+
+// Unlike quill-image-resize-module (Quill 1.x), quill-resize-image
+// receives the Quill instance directly as a constructor argument and
+// doesn't rely on a global `window.Quill`, so a plain static import
+// and registration is safe here.
+Quill.register('modules/resize', QuillResizeImage);
 
 @Component({
-  selector: 'tots-html-field',
-  templateUrl: './html-field.component.html',
-  styleUrls: ['./html-field.component.scss']
+  selector: 'tots-quill-field',
+  templateUrl: './quill-field.component.html',
+  styleUrls: ['./quill-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
-export class HtmlFieldComponent extends TotsBaseFieldComponent implements OnInit {
+export class QuillFieldComponent extends TotsBaseFieldComponent implements OnInit {
 
   heightEditor = 250;
-  theme?: string;
+	protected theme = "";
 
   modules = {
+    resize: {},
     toolbar: [
       ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
       ['blockquote', 'code-block'],
@@ -57,13 +68,13 @@ export class HtmlFieldComponent extends TotsBaseFieldComponent implements OnInit
   }
 
   showOpenImageSelector(quillInstance: any) {
-    const inputFile = document.createElement('input');
-    inputFile.setAttribute('type', 'file');
-    inputFile.setAttribute('accept', 'image/*');
-    inputFile.onchange = async () => {
+    const input = document.createElement('input');
+    input.setAttribute('type', 'file');
+    input.setAttribute('accept', 'image/*');
+    input.onchange = async () => {
       
       this.field.extra.fileService
-      .upload(inputFile.files![0])
+      .upload(input.files![0])
       .subscribe((urlImage: any) => {
 
         quillInstance.insertEmbed(quillInstance.getSelection().index, 'image', urlImage);
@@ -71,7 +82,7 @@ export class HtmlFieldComponent extends TotsBaseFieldComponent implements OnInit
         this.input.updateValueAndValidity();
       });
     };
-    inputFile.click();
+    input.click();
   }
 
 

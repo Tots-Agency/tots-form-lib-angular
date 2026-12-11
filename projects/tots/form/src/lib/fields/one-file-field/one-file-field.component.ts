@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
 @Component({
   selector: 'tots-one-file-field',
   templateUrl: './one-file-field.component.html',
-  styleUrls: ['./one-file-field.component.css']
+  styleUrls: ['./one-file-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class OneFileFieldComponent extends TotsBaseFieldComponent {
 

@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
 @Component({
   selector: 'tots-photos-field',
   templateUrl: './photos-field.component.html',
-  styleUrls: ['./photos-field.component.css']
+  styleUrls: ['./photos-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class PhotosFieldComponent extends TotsBaseFieldComponent {
 

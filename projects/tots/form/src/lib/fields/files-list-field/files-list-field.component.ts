@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
 @Component({
   selector: 'tots-files-list-field',
   templateUrl: './files-list-field.component.html',
-  styleUrls: ['./files-list-field.component.css']
+  styleUrls: ['./files-list-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class FilesListFieldComponent extends TotsBaseFieldComponent {
 
@@ -15,12 +17,10 @@ export class FilesListFieldComponent extends TotsBaseFieldComponent {
     if(target.files.length == 0){
       return;
     }
-
     // For each all files selected
-    const files = Array.from(target.files);
-    files.forEach((file: any) => this.uploadFile(file));
-
-    target.value = '';
+    for (let i = 0; i < target.files.length; i++) {
+      this.uploadFile(target.files[i]);
+    }
   }
 
   onClickRemove(item: any) {
@@ -56,9 +56,5 @@ export class FilesListFieldComponent extends TotsBaseFieldComponent {
       return '';
     }
     return item[this.field.extra.display_key];
-  }
-
-  isExtraText(): boolean {
-    return this.field.extra.text_extra_when_empty != undefined;
   }
 }

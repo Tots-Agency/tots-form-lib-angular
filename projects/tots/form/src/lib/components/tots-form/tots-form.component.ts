@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { TotsActionForm } from '../../entities/tots-action-form';
@@ -7,13 +7,22 @@ import { TotsFieldForm } from '../../entities/tots-field-form';
 @Component({
   selector: 'tots-form',
   templateUrl: './tots-form.component.html',
-  styleUrls: ['./tots-form.component.scss']
+  styleUrls: ['./tots-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class TotsFormComponent implements OnInit, AfterViewInit {
 
   @Input() fields: Array<TotsFieldForm> = new Array<TotsFieldForm>();
   @Input() item: any;
   @Input() autoSave: boolean = false;
+  @Input() set loading(value:boolean) {
+    if (value) {
+      this.group.disable();
+    } else {
+      this.group.enable();
+    }
+  }
 
   @Output() onAction = new EventEmitter<TotsActionForm>();
   privateActions = new Subject<TotsActionForm>();

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { TotsBaseFieldComponent, TotsFieldForm, TotsFormHelper } from '@tots/form';
 import moment from 'moment';
@@ -6,7 +6,9 @@ import moment from 'moment';
 @Component({
 	selector: 'tots-range-datepicker-field',
 	templateUrl: './range-datepicker-field.component.html',
-	styleUrls: ['./range-datepicker-field.component.scss']
+	styleUrls: ['./range-datepicker-field.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
+	standalone: false
 })
 export class RangeDatepickerFieldComponent extends TotsBaseFieldComponent implements OnInit {
 
@@ -30,11 +32,15 @@ export class RangeDatepickerFieldComponent extends TotsBaseFieldComponent implem
 			return this.field.extra.maxDate;
 		}
 	}
+
+	protected get hint() : string | undefined {
+		return this.field.extra?.caption;
+	}
 	
-	hasError_end(): boolean {
+	protected hasError_end(): boolean {
         return this.inputEnd.invalid && (this.inputEnd.dirty || this.inputEnd.touched);
     }
-	getMessageError_end(): string {
+	protected getMessageError_end(): string {
         if(this.field.errors == undefined){
             return "";
         }

@@ -1,11 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Component({
   selector: 'tots-day-selector-menu',
   templateUrl: './day-selector-menu.component.html',
-  styleUrls: ['./day-selector-menu.component.css']
+  styleUrls: ['./day-selector-menu.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class DaySelectorMenuComponent implements OnInit {
 

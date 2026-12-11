@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { TotsFieldForm } from '../../entities/tots-field-form';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
@@ -6,7 +6,9 @@ import { TotsBaseFieldComponent } from '../tots-base-field.component';
 @Component({
   selector: 'hos-label-html-field',
   templateUrl: './label-html-field.component.html',
-  styleUrls: ['./label-html-field.component.css']
+  styleUrls: ['./label-html-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class LabelHtmlFieldComponent extends TotsBaseFieldComponent implements OnInit {
 

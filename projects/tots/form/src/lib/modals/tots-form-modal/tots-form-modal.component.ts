@@ -1,15 +1,16 @@
-import { Component, ElementRef, HostListener, Inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, Inject, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
 import { TotsActionModalForm } from '../../entities/tots-action-modal-form';
 import { TotsModalConfig } from '../../entities/tots-modal-config';
 import { TotsActionForm } from '../../entities/tots-action-form';
-import { TotsFormComponent } from '../../../public-api';
 
 @Component({
   selector: 'tots-form-modal',
   templateUrl: './tots-form-modal.component.html',
-  styleUrls: ['./tots-form-modal.component.scss']
+  styleUrls: ['./tots-form-modal.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class TotsFormModalComponent {
 
@@ -20,12 +21,11 @@ export class TotsFormModalComponent {
   colorLoading = '#80bc00';
 
   @ViewChild('dialog') dialog? : ElementRef;
-  @ViewChild("form") totsForm! : TotsFormComponent;
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event): void {   
     const target = event.target as HTMLElement;
-    
+
     if (target.classList.contains("tots-modal-backdrop")) {
       let newAction = new TotsActionModalForm();
       newAction.key = "cancel";

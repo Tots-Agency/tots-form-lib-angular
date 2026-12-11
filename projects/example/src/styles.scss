@@ -14,6 +14,12 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background-
     --tots-form-sidebar-border-item: #F4DED3;
 }
 
+tots-form {
+    .tots-field-main-container:not(:last-of-type) {
+        margin-bottom: 20px;
+    }
+}
+
 .test_class {
     outline: 2px solid gold;
 }

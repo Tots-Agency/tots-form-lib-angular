@@ -1,12 +1,13 @@
-import { Component } from '@angular/core';
-import { TotsBaseFieldComponent } from '../tots-base-field.component';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { SelectFieldComponent } from '../select-field/select-field.component';
 import { Observable } from 'rxjs';
 
 @Component({
   selector: 'tots-select-obs-field',
   templateUrl: './select-obs-field.component.html',
-  styleUrls: ['./select-obs-field.component.scss']
+  styleUrls: ['./select-obs-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class SelectObsFieldComponent extends SelectFieldComponent {
 
