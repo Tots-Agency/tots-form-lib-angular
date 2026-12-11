@@ -1,10 +1,11 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Inject, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { TotsConfigWizardForm, TotsStepWizard } from '../../entities/tots-config-wizard-form';
+import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Inject, Input, OnDestroy, Output, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
+import { TotsConfigDynamicWizardForm, TotsConfigWizardForm, TotsStepWizard } from '../../entities/tots-config-wizard-form';
 import { TotsActionForm, TotsFormButtonMatDirective, TotsFormComponent } from '@tots/form';
 import { StepperOrientation, StepperSelectionEvent } from '@angular/cdk/stepper';
 import { FormGroup } from '@angular/forms';
 import { TOTS_WIZARD_FORM_DEFAULT_CONFIG, TotsWizardFormDefaultConfig } from '../../entities/tots-wizard-form-default-config';
 import { MatStepper } from '@angular/material/stepper';
+import { catchError, EMPTY, finalize, map, Subject, switchMap, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'tots-form-wizard',
@@ -13,9 +14,10 @@ import { MatStepper } from '@angular/material/stepper';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class TotsFormWizardComponent implements AfterViewInit {
+export class TotsFormWizardComponent implements AfterViewInit, OnDestroy {
 
-  @ViewChild('form') form!: TotsFormComponent;
+  /** Every step renders its own form, in the order of the steps */
+  @ViewChildren('form') forms!: QueryList<TotsFormComponent>;
   @ViewChild(MatStepper) stepper! : MatStepper;
 
   @Input() config!: TotsConfigWizardForm;
@@ -23,6 +25,12 @@ export class TotsFormWizardComponent implements AfterViewInit {
   @Output() onAction = new EventEmitter<TotsActionForm>();
 
   selectedIndex: number = 0;
+
+  /** True while a dynamic config is being asked for the fields of the current step */
+  protected isLoadingFields = false;
+  /** Steps whose fields have to be requested, a new one cancels the request in progress */
+  private dynamicStep$ = new Subject<number>();
+  private destroy$ = new Subject<void>();
 
   constructor(
     protected changeDetector: ChangeDetectorRef,
@@ -32,16 +40,30 @@ export class TotsFormWizardComponent implements AfterViewInit {
 
   //#region Init
   ngOnInit(): void {
+    this.listenDynamicSteps();
+    this.loadDynamicFields(this.selectedIndex);
     // Emit Action
     this.onAction.emit({ key: 'load-item', item: this.currentStep });
   }
   ngAfterViewInit() {
     // Not allowed anymore
     //this.stepper._getIndicatorType = ()=> 'number';
+
+    // The buttons depend on the forms, which only exist once the view is rendered
+    this.changeDetector.detectChanges();
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
   //#endregion
 
   //#region Getters
+  /** Form of the step that is being shown. It does not exist until the view is rendered */
+  get form() : TotsFormComponent {
+    return this.forms?.get(this.selectedIndex)!;
+  }
+
   protected get currentStep() : TotsStepWizard {
     return this.config.steps[this.selectedIndex];
   }
@@ -119,24 +141,64 @@ export class TotsFormWizardComponent implements AfterViewInit {
   }
 
   protected onStepChange(stepEvent: StepperSelectionEvent) {
-    this.onClickItem(this.config.steps[stepEvent.selectedIndex]);
+    // The stepper also reports the changes the wizard itself made: those fields are already requested
+    const isOwnChange = stepEvent.selectedIndex === this.selectedIndex;
+    this.onClickItem(this.config.steps[stepEvent.selectedIndex], !isOwnChange);
   }
 
-  private onClickItem(step: TotsStepWizard) {
+  private onClickItem(step: TotsStepWizard, loadFields: boolean = true) {
     // Set active step
     this.config.steps.forEach(i => i.isSelected = false);
     step.isSelected = true;
 
     // Load Forms
-    this.selectedIndex = this.config.steps.indexOf(step);
+    const stepIndex = this.config.steps.indexOf(step);
+    if (loadFields) {
+      this.loadDynamicFields(stepIndex);
+    }
+    this.selectedIndex = stepIndex;
     this.changeDetector.detectChanges();
 
     // Emit Action
     this.onAction.emit({ key: 'load-item', item: step });
   }
 
+  /**
+   * A dynamic config is asked for the fields of a step every time the step is shown.
+   * It is recognised by its `onChange`, not by its class: an app can end up with two
+   * copies of the class (for instance the library and its sources) and `instanceof` fails.
+   */
+  private loadDynamicFields(stepIndex: number) {
+    if (typeof (this.config as TotsConfigDynamicWizardForm).onChange !== 'function') {
+      return;
+    }
+
+    this.dynamicStep$.next(stepIndex);
+  }
+
+  private listenDynamicSteps() {
+    this.dynamicStep$.pipe(
+      switchMap(stepIndex => {
+        this.isLoadingFields = true;
+        return (this.config as TotsConfigDynamicWizardForm).onChange!(stepIndex).pipe(
+          map(fields => ({ stepIndex, fields })),
+          // A failed request leaves the step with the fields it had
+          catchError(() => EMPTY),
+          finalize(() => {
+            this.isLoadingFields = false;
+            this.changeDetector.detectChanges();
+          }),
+        );
+      }),
+      takeUntil(this.destroy$),
+    ).subscribe(({ stepIndex, fields }) => {
+      this.config.steps[stepIndex].fields = fields;
+      this.changeDetector.detectChanges();
+    });
+  }
+
   protected isNextSubmitDisabled(): boolean {
-    return this.form.group.invalid || !!this.currentStep.isLoading;
+    return this.form == undefined || this.isLoadingFields || this.form.group.invalid || !!this.currentStep.isLoading;
   }
 
   protected onActionForm(action: TotsActionForm) {
