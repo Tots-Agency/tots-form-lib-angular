@@ -98,7 +98,7 @@ export class FormComponentComponent implements OnInit {
 
   configForm() {
     this.fields = [
-      new TotsStringField("title", "Título", [ValidatorRequired], "Placeholder", "fill", "Este se mostrara publicamente..."),
+      this.withExtra(new TotsStringField("title", "Título", [ValidatorRequired], "Placeholder", "fill", "Este se mostrara publicamente..."), { icon: 'home' }),
       new TotsSelectField("type", [
         { id: 1, name: 'Tipo 1'},
         { id: 2, name: 'Tipo 2'},
@@ -106,7 +106,7 @@ export class FormComponentComponent implements OnInit {
       ], "id", "name", "Tipo"),
       new TotsAvatarPhotoField("avatar", () => { return of({ url: 'https://storage.googleapis.com/tots-send-public/Frame%2028.png' })}, "Subir imagen", "Eliminar imagen", undefined, "Avatar" ),
       new TotsDatepickerField("start_date", moment(), undefined, "Start date"),
-      new TotsFilesListField("attachments", ()=> { return of({ filename: 'test_file.png', url: 'https://storage.googleapis.com/tots-send-public/Frame%2028.png' }) }, "+ Add new file", "filename", "Attachments" ),
+      this.withExtra(new TotsFilesListField("attachments", ()=> { return of({ filename: 'test_file.png', url: 'https://storage.googleapis.com/tots-send-public/Frame%2028.png' }) }, "+ Add new file", "filename", "Attachments" ), { text_extra_when_empty: 'Podés adjuntar más de un archivo' }),
       new TotsButtonToggleField("type_toggle", [
         { id: 1, title: 'Tipo 1'},
         { id: 2, title: 'Tipo 2'},
@@ -247,6 +247,12 @@ export class FormComponentComponent implements OnInit {
           matches.push(values[i]);
       renderList(matches, searchTerm);
     }
+  }
+
+  /** Adds the options the field factories do not receive in their constructor */
+  private withExtra(field: TotsFieldForm, extra: Record<string, unknown>): TotsFieldForm {
+    field.extra = { ...field.extra, ...extra };
+    return field;
   }
 
   customerAutocompleteObsProcessed(query?: string): Observable<Array<any>> {
