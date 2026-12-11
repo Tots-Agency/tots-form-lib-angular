@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Inject, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Inject, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TotsConfigWizardForm, TotsStepWizard } from '../../entities/tots-config-wizard-form';
 import { TotsActionForm, TotsFormButtonMatDirective, TotsFormComponent } from '@tots/form';
 import { StepperOrientation, StepperSelectionEvent } from '@angular/cdk/stepper';
@@ -10,6 +10,7 @@ import { MatStepper } from '@angular/material/stepper';
   selector: 'tots-form-wizard',
   templateUrl: './form-wizard.component.html',
   styleUrls: ['./form-wizard.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TotsFormWizardComponent implements AfterViewInit {

@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnInit } from "@angular/core";
+import { Component, Inject, Input, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { UntypedFormControl, UntypedFormGroup, Validators } from "@angular/forms";
 import { Subject } from "rxjs";
 import { TotsActionForm } from "../entities/tots-action-form";
@@ -9,6 +9,7 @@ import { MatFormFieldAppearance } from "@angular/material/form-field";
 
 @Component({
     selector: 'tots-base-field',
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: ''
 })
 export class TotsBaseFieldComponent implements OnInit {

@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
 @Component({
   selector: 'tots-string-field',
   templateUrl: './string-field.component.html',
   styleUrls: ['./string-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class StringFieldComponent extends TotsBaseFieldComponent implements OnInit {

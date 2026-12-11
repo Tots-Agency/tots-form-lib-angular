@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
@@ -6,6 +6,7 @@ import { TotsBaseFieldComponent } from '../tots-base-field.component';
   selector: 'tots-button-toggle-field',
   templateUrl: './button-toggle-field.component.html',
   styleUrls: ['./button-toggle-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ButtonToggleFieldComponent extends TotsBaseFieldComponent {

@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { TotsActionForm } from '../../entities/tots-action-form';
@@ -8,6 +8,7 @@ import { TotsFieldForm } from '../../entities/tots-field-form';
   selector: 'tots-form',
   templateUrl: './tots-form.component.html',
   styleUrls: ['./tots-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TotsFormComponent implements OnInit, AfterViewInit {

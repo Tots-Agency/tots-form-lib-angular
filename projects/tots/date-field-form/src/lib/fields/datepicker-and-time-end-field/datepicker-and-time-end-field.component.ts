@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { TotsBaseFieldComponent, TotsFieldForm, TotsFormHelper } from '@tots/form';
 import moment from 'moment';
@@ -7,6 +7,7 @@ import moment from 'moment';
   selector: 'tots-datepicker-and-time-end-field',
   templateUrl: './datepicker-and-time-end-field.component.html',
   styleUrls: ['./datepicker-and-time-end-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DatepickerAndTimeEndFieldComponent extends TotsBaseFieldComponent implements OnInit {

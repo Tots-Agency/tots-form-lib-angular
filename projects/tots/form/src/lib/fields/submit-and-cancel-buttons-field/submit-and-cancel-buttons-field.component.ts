@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { TotsFieldForm } from '../../entities/tots-field-form';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
@@ -9,6 +9,7 @@ import { TOTS_FORM_DEFAULT_CONFIG, TotsFormDefaultConfig } from '../../entities/
   selector: 'tots-submit-and-cancel-buttons-field',
   templateUrl: './submit-and-cancel-buttons-field.component.html',
   styleUrls: ['./submit-and-cancel-buttons-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SubmitAndCancelButtonsFieldComponent extends TotsBaseFieldComponent implements OnInit {

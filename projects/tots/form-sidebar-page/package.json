@@ -1,11 +1,11 @@
 {
   "name": "@tots/form-sidebar-page",
-  "version": "21.0.0",
+  "version": "22.0.0",
   "peerDependencies": {
-    "@angular/common": "^21.2.0",
-    "@angular/core": "^21.2.0",
-    "@tots/core": "^21.0.0",
-    "@tots/form": "^21.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@tots/core": "^22.0.0",
+    "@tots/form": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.8.0"

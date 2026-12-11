@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
@@ -6,6 +6,7 @@ import { TotsBaseFieldComponent } from '../tots-base-field.component';
   selector: 'tots-autocomplete-field',
   templateUrl: './autocomplete-field.component.html',
   styleUrls: ['./autocomplete-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AutocompleteFieldComponent extends TotsBaseFieldComponent implements OnInit {

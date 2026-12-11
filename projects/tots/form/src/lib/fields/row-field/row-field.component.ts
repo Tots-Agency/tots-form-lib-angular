@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { TotsFieldForm } from '../../entities/tots-field-form';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
@@ -7,6 +7,7 @@ import { TotsBaseFieldComponent } from '../tots-base-field.component';
   selector: 'tots-row-field',
   templateUrl: './row-field.component.html',
   styleUrls: ['./row-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RowFieldComponent extends TotsBaseFieldComponent implements OnInit {

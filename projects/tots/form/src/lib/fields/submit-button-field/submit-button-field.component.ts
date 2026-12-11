@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Inject, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { TotsFieldForm } from '../../entities/tots-field-form';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
@@ -10,6 +10,7 @@ import { TOTS_FORM_DEFAULT_CONFIG, TotsFormDefaultConfig } from '../../entities/
   templateUrl: './submit-button-field.component.html',
   styleUrls: ['./submit-button-field.component.css'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SubmitButtonFieldComponent extends TotsBaseFieldComponent implements OnInit {

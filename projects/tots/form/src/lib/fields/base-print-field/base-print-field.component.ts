@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, ViewContainerRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { TotsActionForm } from '../../entities/tots-action-form';
@@ -8,6 +8,7 @@ import { TotsFieldForm } from '../../entities/tots-field-form';
   selector: 'tots-base-print-field',
   templateUrl: './base-print-field.component.html',
   styleUrls: ['./base-print-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BasePrintFieldComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '@tots/form';
 import { QuillEditorComponent } from 'ngx-quill';
 import 'quill-mention';
@@ -7,6 +7,7 @@ import 'quill-mention';
   selector: 'tots-mention-html-field',
   templateUrl: './mention-html-field.component.html',
   styleUrls: ['./mention-html-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MentionHtmlFieldComponent extends TotsBaseFieldComponent implements OnInit {

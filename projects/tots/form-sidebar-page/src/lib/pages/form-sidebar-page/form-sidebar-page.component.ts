@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TotsActionForm, TotsFormComponent } from '@tots/form';
 import { TotsActionSidebarForm } from '../../entities/tots-action-sidebar-form';
 import { TotsFormSidebarItem, TotsFormSidebarPageConfig } from '../../entities/tots-form-sidebar-page-config';
@@ -7,6 +7,7 @@ import { TotsFormSidebarItem, TotsFormSidebarPageConfig } from '../../entities/t
   selector: 'tots-form-sidebar-page',
   templateUrl: './form-sidebar-page.component.html',
   styleUrls: ['./form-sidebar-page.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TotsFormSidebarPageComponent implements OnInit {

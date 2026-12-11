@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { map, Observable, switchMap, takeWhile } from 'rxjs';
@@ -8,6 +8,7 @@ import { TotsBaseFieldComponent } from '../tots-base-field.component';
   selector: 'lib-autocomplete-list-field',
   templateUrl: './autocomplete-list-field.component.html',
   styleUrls: ['./autocomplete-list-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AutocompleteListFieldComponent extends TotsBaseFieldComponent implements OnInit {

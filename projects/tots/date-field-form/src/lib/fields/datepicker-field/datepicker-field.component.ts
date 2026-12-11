@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { TotsBaseFieldComponent, TotsFieldForm } from '@tots/form';
 import moment from 'moment';
@@ -7,6 +7,7 @@ import moment from 'moment';
   selector: 'tots-datepicker-field',
   templateUrl: './datepicker-field.component.html',
   styleUrls: ['./datepicker-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DatepickerFieldComponent extends TotsBaseFieldComponent {

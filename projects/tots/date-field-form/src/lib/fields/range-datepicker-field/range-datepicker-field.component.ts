@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { TotsBaseFieldComponent, TotsFieldForm, TotsFormHelper } from '@tots/form';
 import moment from 'moment';
@@ -7,6 +7,7 @@ import moment from 'moment';
 	selector: 'tots-range-datepicker-field',
 	templateUrl: './range-datepicker-field.component.html',
 	styleUrls: ['./range-datepicker-field.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class RangeDatepickerFieldComponent extends TotsBaseFieldComponent implements OnInit {

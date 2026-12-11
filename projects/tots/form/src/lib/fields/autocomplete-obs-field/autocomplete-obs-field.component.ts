@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { Observable, startWith, switchMap, takeWhile, tap } from 'rxjs';
@@ -8,6 +8,7 @@ import { TotsBaseFieldComponent } from '../tots-base-field.component';
   selector: 'tots-autocomplete-obs-field',
   templateUrl: './autocomplete-obs-field.component.html',
   styleUrls: ['./autocomplete-obs-field.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AutocompleteObsFieldComponent extends TotsBaseFieldComponent implements OnInit {

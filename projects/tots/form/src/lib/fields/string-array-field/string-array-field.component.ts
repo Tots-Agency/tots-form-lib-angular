@@ -1,5 +1,5 @@
 import { FormArray, FormControl, UntypedFormGroup } from '@angular/forms';
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 import { TOTS_STRING_ARRAY_CONFIG, TotsStringArrayConfig } from '../../entities/tots-string-array-config';
 import { TOTS_FORM_DEFAULT_CONFIG, TotsFormDefaultConfig } from '../../entities/tots-form-default-config';
@@ -11,6 +11,7 @@ import { TotsFieldForm } from '../../entities/tots-field-form';
   selector: 'tots-string-array-field',
   templateUrl: './string-array-field.component.html',
   styleUrls: ['./string-array-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class StringArrayFieldComponent extends TotsBaseFieldComponent implements OnInit {

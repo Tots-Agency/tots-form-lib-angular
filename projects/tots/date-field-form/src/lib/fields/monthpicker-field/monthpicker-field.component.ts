@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { MAT_DATE_FORMATS } from '@angular/material/core';
 import { MatDatepicker } from '@angular/material/datepicker';
@@ -24,6 +24,7 @@ export const MONTH_FORMATS = {
 	providers: [
 		{ provide: MAT_DATE_FORMATS, useValue: MONTH_FORMATS },
 	],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class MonthpickerFieldComponent extends TotsBaseFieldComponent {

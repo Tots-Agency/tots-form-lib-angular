@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import moment from 'moment'; 
 
@@ -6,6 +6,7 @@ import moment from 'moment';
   selector: 'tots-range-date-selector-menu',
   templateUrl: './range-date-selector-menu.component.html',
   styleUrls: ['./range-date-selector-menu.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class RangeDateSelectorMenuComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 import { TotsFormHelper } from '../../helpers/tots-form-helper';
 
@@ -6,6 +6,7 @@ import { TotsFormHelper } from '../../helpers/tots-form-helper';
 	selector: 'tots-radio-group-field',
 	templateUrl: './radio-group-field.component.html',
 	styleUrls: ['./radio-group-field.component.scss'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class RadioGroupFieldComponent extends TotsBaseFieldComponent implements OnInit {

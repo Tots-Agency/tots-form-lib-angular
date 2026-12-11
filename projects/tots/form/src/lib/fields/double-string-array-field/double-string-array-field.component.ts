@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormControl, UntypedFormGroup } from '@angular/forms';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 import { TOTS_STRING_ARRAY_CONFIG, TotsStringArrayConfig } from '../../entities/tots-string-array-config';
@@ -11,6 +11,7 @@ import { TotsFormHelper } from '../../helpers/tots-form-helper';
 	selector: 'tots-double-string-array-field',
 	templateUrl: './double-string-array-field.component.html',
 	styleUrls: ["./double-string-array-field.component.css"],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class DoubleStringArrayFieldComponent extends TotsBaseFieldComponent {

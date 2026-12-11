@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { StringFieldComponent, SubmitButtonFieldComponent, TotsActionForm } from '@tots/form';
 import { TotsFormSidebarPageConfig } from 'projects/tots/form-sidebar-page/src/lib/entities/tots-form-sidebar-page-config';
@@ -8,6 +8,7 @@ import { LabelHtmlFieldComponent, RowFieldComponent } from 'projects/tots/form/s
   selector: 'app-form-sidebar',
   templateUrl: './form-sidebar.component.html',
   styleUrls: ['./form-sidebar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FormSidebarComponent implements OnInit {

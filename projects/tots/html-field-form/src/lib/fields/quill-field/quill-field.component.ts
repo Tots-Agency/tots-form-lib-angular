@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '@tots/form';
 import Quill from 'quill';
 import QuillResizeImage from 'quill-resize-image';
@@ -13,6 +13,7 @@ Quill.register('modules/resize', QuillResizeImage);
   selector: 'tots-quill-field',
   templateUrl: './quill-field.component.html',
   styleUrls: ['./quill-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class QuillFieldComponent extends TotsBaseFieldComponent implements OnInit {

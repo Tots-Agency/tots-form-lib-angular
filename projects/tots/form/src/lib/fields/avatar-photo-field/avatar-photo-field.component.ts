@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
 @Component({
   selector: 'avatar-photo-field',
   templateUrl: './avatar-photo-field.component.html',
   styleUrls: ['./avatar-photo-field.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AvatarPhotoFieldComponent extends TotsBaseFieldComponent {
