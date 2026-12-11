@@ -1,4 +1,5 @@
 mat-form-field { width: 100%; }
+.tots-autocomplete-loader { margin-right: 16px; }
 .tots-item-auto {
     display: flex;
     justify-content: space-between;

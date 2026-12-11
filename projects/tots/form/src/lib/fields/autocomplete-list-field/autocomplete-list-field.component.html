@@ -13,20 +13,30 @@
 			</mat-label>
 		}
 
-		<input matInput type="text" [formControl]="inputQuery" [matAutocomplete]="autoInput" [placeholder]="getPlaceholder()">
+		<input matInput type="text" [formControl]="inputQuery" [matAutocomplete]="autoInput" [placeholder]="getPlaceholder()" (focus)="onInputFocus()">
 
 		<mat-autocomplete #autoInput="matAutocomplete" [displayWith]="displayOption.bind(this)" (optionSelected)="selectedOption($event)" >
-			@for (item of filteredOptions|async; track $index) {
+			@for (item of filteredOptions; track $index) {
 				<mat-option [value]="item">
 					{{ displayOption(item) }}
 				</mat-option>
 			}
 		</mat-autocomplete>
 
+		@if (isLoading && isWithLoader) {
+			<mat-spinner class="tots-autocomplete-loader" matSuffix diameter="20"></mat-spinner>
+		}
+
 		@if (getCaption()) {
 			<mat-hint [align]="'end'">
 				{{ getCaption() }}
 			</mat-hint>
+		}
+
+		@if (customHasError()) {
+			<mat-error>
+				{{ getMessageError() }}
+			</mat-error>
 		}
 	</mat-form-field>
 }
