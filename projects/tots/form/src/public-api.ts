@@ -54,6 +54,7 @@ export * from './lib/fields/string-array-field/string-array-field.component';
 export * from './lib/fields/double-string-array-field/double-string-array-field.component';
 export * from './lib/fields/radio-group-field/radio-group-field.component';
 export * from './lib/fields/checkbox-field/checkbox-field.component';
+export * from './lib/fields/password-field/password-field.component';
 
 /**
  * Factories

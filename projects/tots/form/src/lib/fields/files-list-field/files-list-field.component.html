@@ -33,5 +33,11 @@
 			}
 		</div>
 	}
-    
+
+	@if (isExtraText()) {
+		<div class="extra-when-empty-files">
+			<p>{{ field.extra.text_extra_when_empty }}</p>
+		</div>
+	}
+
 </div>

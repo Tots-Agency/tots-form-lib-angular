@@ -1,23 +1,12 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { configureFormTesting, fieldOf, renderForm } from '../../../testing/form-testing';
+import { PasswordFieldComponent } from './password-field.component';
 
-import { StringFieldComponent } from './string-field.component';
-
-describe('StringFieldComponent', () => {
-  let component: StringFieldComponent;
-  let fixture: ComponentFixture<StringFieldComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ StringFieldComponent ]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(StringFieldComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+describe('PasswordFieldComponent', () => {
+  beforeEach(configureFormTesting);
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = renderForm([{ key: 'password', component: PasswordFieldComponent, label: 'Password' }]);
+
+    expect(fieldOf(fixture, PasswordFieldComponent)).toBeTruthy();
   });
 });

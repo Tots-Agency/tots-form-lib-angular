@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TotsBaseFieldComponent } from '../tots-base-field.component';
 
 @Component({
@@ -12,15 +12,19 @@ export class FilesListFieldComponent extends TotsBaseFieldComponent {
 
   uploadingCount = 0;
 
+  /** Uploads finish outside of any change detection, the view has to be told */
+  private changeDetector = inject(ChangeDetectorRef);
+
   onChange(target: any) {
     // Verify if selected one file
     if(target.files.length == 0){
       return;
     }
     // For each all files selected
-    for (let i = 0; i < target.files.length; i++) {
-      this.uploadFile(target.files[i]);
-    }
+    const files: Array<File> = Array.from(target.files);
+    files.forEach(file => this.uploadFile(file));
+    // Without this the browser does not fire the change event if the same file is selected again
+    target.value = '';
   }
 
   onClickRemove(item: any) {
@@ -48,6 +52,7 @@ export class FilesListFieldComponent extends TotsBaseFieldComponent {
       this.input.setValue(currentValue);
       // Sub one to uploading count
       this.uploadingCount--;
+      this.changeDetector.markForCheck();
     });
   }
 
@@ -56,5 +61,9 @@ export class FilesListFieldComponent extends TotsBaseFieldComponent {
       return '';
     }
     return item[this.field.extra.display_key];
+  }
+
+  isExtraText(): boolean {
+    return this.field.extra.text_extra_when_empty != undefined;
   }
 }
