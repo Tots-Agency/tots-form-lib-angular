@@ -21,7 +21,10 @@
           @for (step of config.steps; track $index) {
             <mat-tab>
               <h1 class="tots-wizard-form-step-title">{{step.title}}</h1>
-              <tots-form #form [fields]="step.fields" [item]="config.item" (onAction)="onActionForm($event)" [autoSave]="true"></tots-form>
+              <!-- Tracked by the list of fields: when a step receives new fields its form is built again -->
+              @for (fields of [step.fields]; track fields) {
+                <tots-form #form [fields]="fields" [item]="config.item" (onAction)="onActionForm($event)" [autoSave]="true"></tots-form>
+              }
             </mat-tab>
           }
         </mat-tab-group>

@@ -1,7 +1,8 @@
 import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { StringFieldComponent, TotsActionForm } from '@tots/form';
-import { TotsConfigWizardForm } from 'projects/tots/form-wizard/src/lib/entities/tots-config-wizard-form';
+import { of } from 'rxjs';
+import { TotsConfigDynamicWizardForm, TotsConfigWizardForm } from 'projects/tots/form-wizard/src/lib/entities/tots-config-wizard-form';
 import { TotsFormWizardComponent } from 'projects/tots/form-wizard/src/public-api';
 
 @Component({
@@ -14,12 +15,15 @@ import { TotsFormWizardComponent } from 'projects/tots/form-wizard/src/public-ap
 export class FormWizardComponent implements OnInit {
 
   config!: TotsConfigWizardForm;
+  configDynamic!: TotsConfigDynamicWizardForm;
   @ViewChild("wizardForm") wizardForm! : TotsFormWizardComponent;
+  @ViewChild("wizardFormDynamic") wizardFormDynamic! : TotsFormWizardComponent;
 
   constructor() { }
 
   ngOnInit(): void {
     this.loadConfig();
+    this.loadConfigDynamic();
   }
 
   onActionForm(action: TotsActionForm) {
@@ -29,6 +33,12 @@ export class FormWizardComponent implements OnInit {
         action.item.isLoading = false;
         this.wizardForm.nextStep();
       }, 2000);
+    }
+  }
+
+  onActionFormDynamic(action: TotsActionForm) {
+    if(action.key == 'next-step'){
+      this.wizardFormDynamic.nextStep();
     }
   }
 
@@ -55,6 +65,21 @@ export class FormWizardComponent implements OnInit {
         ]
       }
 
+    ];
+  }
+
+  /** The fields of each step are requested when the wizard shows the step */
+  loadConfigDynamic() {
+    this.configDynamic = new TotsConfigDynamicWizardForm();
+    this.configDynamic.title = 'Form Wizard Dynamic';
+    this.configDynamic.item = { subtitle: 'Testing' };
+    this.configDynamic.onChange = (stepIndex: number) => of(stepIndex == 0 ?
+      [{ key: 'title', component: StringFieldComponent, label: 'Titulo dinámico' }] :
+      [{ key: 'subtitle', component: StringFieldComponent, label: 'Subtitle dinámico', validators: [Validators.required], errors: [{ name: 'required', message: 'You must enter a value' }] }]
+    );
+    this.configDynamic.steps = [
+      { key: 'step-one', title: 'Step One', fields: [] },
+      { key: 'step-two', title: 'Step Two', fields: [] }
     ];
   }
 }

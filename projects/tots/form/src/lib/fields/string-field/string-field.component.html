@@ -12,6 +12,10 @@
 			<mat-label>{{ field.label }}</mat-label>
 		}
 		
+		@if (icon) {
+			<mat-icon matPrefix>{{ icon }}</mat-icon>
+		}
+
 		<input matInput type="text" [formControl]="input" [placeholder]="getPlaceholder()"/>
 
 		@if (getCaption()) {
